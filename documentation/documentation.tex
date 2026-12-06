@@ -1,0 +1,1118 @@
+% !TeX root = documentation/documentazione_progetto.tex
+
+\documentclass[11pt, a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper, left = 1.5cm, right = 1.5cm, top = 2cm, bottom = 2cm]{geometry}
+\usepackage[skip = 10pt plus1pt, indent = 0pt]{parskip}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks = true,
+    linkcolor = blue,
+    urlcolor = cyan,
+    citecolor = blue,
+    pdfpagemode = FullScreen
+    }
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configurazione generale per il codice
+\lstset{
+    basicstyle = \ttfamily\small, 
+    numbers = left,
+    numberstyle = \tiny\color{gray},
+    numbersep = 8pt,
+    frame = single,
+    breaklines = true,
+    showstringspaces = false,
+    tabsize = 4,
+    captionpos = b
+}
+% Configurazione C
+\lstdefinestyle{CStyle}{
+    language=C,
+    keywordstyle = \color{blue}\bfseries,
+    commentstyle = \color{green!50!black},
+    stringstyle = \color{red!70!black}
+}
+
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\captionsetup[figure]{skip=6pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+
+\title{\textbf{Documentantation of the Project}}
+\author{Marco Brunori, Pasquale Gravante, Vladyslav Galchuk, Mattia Cotilli}
+\date{Year 2026/2027}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\phantomsection
+\section*{Roadmap del progetto}
+\addcontentsline{toc}{section}{Roadmap}
+
+This roadmap describes the main activities required to design, build, program, and test a quadcopter drone. The phases are presented in a recommended order, although some activities can proceed in parallel when their dependencies allow it.
+
+\subsection*{Phase 1 -- Requirements Analysis and Definition of Project Goals}
+\addcontentsline{toc}{subsection}{Phase 1 -- Requirements Analysis and Definition of Project Goals}
+
+Before designing or implementing anything, the team must establish exactly what it intends to build and what the project is expected to achieve. This phase turns an initial idea, need, or problem into clear objectives and requirements.
+
+\subsubsection*{1.1 Define the project's functionality}
+
+Describe the problem, opportunity, or user need that motivates the project. Identify the intended users and stakeholders, the context in which the final result will be used, and the limitations of existing solutions, if relevant.
+
+Defining functionality means spelling out the exact actions, behaviours, services, and tasks that the finished product or deliverable must perform in order to solve the identified problem or meet user needs.
+
+To do this:
+\begin{itemize}
+\item Identify the intended users, stakeholders, and other parties affected by the project;
+\item Describe the main use cases: the situations in which the product or system is expected to be used;
+\item For each use case, specify the expected inputs, operations, outputs, and interactions;
+\item Distinguish essential functionality from optional or desirable features;
+\item State explicitly what is outside the scope of the current project or release;
+\item Check that every proposed function contributes to a project objective or user need.
+\end{itemize}
+
+At this stage, focus on what the final result must achieve rather than prematurely deciding how it will be implemented.
+
+\subsubsection*{1.2. Define functional and non-functional requirements}
+
+Requirements describe the conditions that the final product or system must satisfy. They guide design and implementation and provide a basis for objective testing.
+
+\textbf{Functional requirements} specify what the system must do: its features, operations, responses, and interactions with users or other systems.
+
+\textbf{Non-functional requirements} specify how well the system must perform or under which constraints it must operate. They may concern performance, reliability, safety, usability, maintainability, compatibility, security, accessibility, scalability, or environmental conditions.
+
+To define them:
+\begin{itemize}
+\item Write each requirement as a clear and unambiguous statement;
+\item Make requirements measurable or verifiable whenever possible;
+\item Avoid combining several independent requirements in a single statement;
+\item Assign each requirement a unique identifier for traceability;
+\item Set priorities, distinguishing mandatory requirements from optional ones;
+\item Define acceptance criteria describing what evidence will demonstrate that each requirement has been met;
+\item Identify dependencies and potential conflicts between requirements.
+\end{itemize}
+
+A good requirement should have the same interpretation for different team members and should be objectively testable.
+
+\subsubsection*{1.3. Define project constraints and success criteria}
+
+Constraints are limits or conditions that influence the available design and implementation choices. Identify them early, including:
+\begin{itemize}
+\item Maximum budget and expected operating costs;
+\item Deadlines and intermediate milestones;
+\item Physical dimensions, weight, or space limitations, where applicable;
+\item Available hardware, software, tools, facilities, and materials;
+\item Team members' skills and availability;
+\item Manufacturing, deployment, and maintenance limitations;
+\item Applicable standards, regulations, and safety requirements;
+\item Environmental conditions and expected operating life.
+\end{itemize}
+
+Define measurable success criteria explaining how the team will determine whether the project has achieved its objectives and delivered the expected value.
+
+\textbf{Phase deliverable: Requirements Specification}
+
+A document containing the problem statement, stakeholders, objectives, functional and non-functional requirements, constraints, priorities, and acceptance criteria.
+
+\subsection*{Phase 2 -- Overall System Architecture and Planning}
+\addcontentsline{toc}{subsection}{Phase 2 -- Overall System Architecture and Planning}
+
+Before committing to detailed implementation choices, define the overall structure of the solution. Architecture describes the major parts of the system, their responsibilities, and how they interact.
+
+\subsubsection*{2.1. Define the system architecture}
+
+Break the solution down into manageable subsystems, components, or modules. The aim is to understand how the complete system will be organised before designing each part in detail.
+
+Depending on the project, the architecture may describe:
+\begin{itemize}
+\item Physical components and their connections;
+\item Software modules and their dependencies;
+\item Data sources, data flows, and communication interfaces;
+\item User interfaces and interactions with external systems;
+\item Power, resource, or infrastructure requirements;
+\item Interfaces between hardware and software.
+\end{itemize}
+
+Create block diagrams showing the main elements and their relationships. For each element, define its purpose, responsibilities, inputs, outputs, and interfaces. Record important design decisions and their rationale. When alternatives exist, compare them using criteria such as cost, complexity, performance, reliability, maintainability, and compatibility.
+
+\subsubsection*{2.2. Define the software and/or process architecture}
+
+If the project includes software or operational workflows, divide them into modules or stages with clearly defined responsibilities.
+
+For each module or stage:
+\begin{itemize}
+\item Define its purpose and the responsibilities it owns;
+\item Specify the information or resources it receives;
+\item Specify the outputs or services it provides;
+\item Identify dependencies on other modules or stages;
+\item Define interfaces and rules governing interactions;
+\item Avoid unnecessary duplication of responsibilities.
+\end{itemize}
+
+\subsubsection*{2.3. Define the physical, operational, or deployment architecture}
+
+For projects involving physical products, define the arrangement of components, their mounting or connection requirements, and the space needed for operation and maintenance. For software or service projects, define the deployment environment, infrastructure, external services, and operational dependencies.
+
+Consider:
+\begin{itemize}
+\item Location and arrangement of the main elements;
+\item Physical or logical interfaces between components;
+\item Accessibility for installation, inspection, and maintenance;
+\item Environmental and operational constraints;
+\item Dependencies on external systems, services, or infrastructure.
+\end{itemize}
+
+\textbf{Phase deliverables:}
+\begin{itemize}
+\item Overall system architecture diagram;
+\item Software, process, or subsystem architecture diagram, where applicable;
+\item Interface and communication diagrams;
+\item Preliminary physical layout or deployment model;
+\item Initial record of the main architectural decisions.
+\end{itemize}
+
+\subsection*{Phase 3 -- Resource Selection, Sizing, and Feasibility}
+\addcontentsline{toc}{subsection}{Phase 3 -- Resource Selection, Sizing, and Feasibility}
+
+Determine whether the proposed solution is technically and economically feasible. Identify the resources required and check that they are compatible with one another and with the project requirements.
+
+\subsubsection*{3.1. Estimate resource requirements}
+
+Start from the requirements and architecture, then estimate the resources needed to implement and operate the system. Depending on the project, these may include:
+\begin{itemize}
+\item Hardware components, materials, and manufacturing resources;
+\item Software libraries, frameworks, platforms, and development tools;
+\item Computing power, memory, storage, and network capacity;
+\item Energy consumption and power requirements;
+\item Personnel, specialist skills, and working time;
+\item Facilities, test equipment, and external services.
+\end{itemize}
+
+Use calculations, technical documentation, prototypes, benchmarks, or supplier information. Record assumptions and uncertainties rather than treating preliminary estimates as guaranteed values.
+
+\subsubsection*{3.2. Identify and select components, technologies, and tools}
+
+Create a list of the resources needed to build the solution. For each candidate, collect relevant technical and commercial information and evaluate it according to:
+\begin{itemize}
+\item Compliance with functional and non-functional requirements;
+\item Compatibility with other selected elements;
+\item Performance and capacity;
+\item Reliability, availability, and expected lifetime;
+\item Cost, including additional and recurring costs;
+\item Ease of integration, development, and maintenance;
+\item Documentation quality and supplier support;
+\item Licensing, standards, and regulatory constraints.
+\end{itemize}
+
+\subsubsection*{3.3. Verify compatibility and feasibility}
+
+Before purchasing resources or starting implementation, verify that the proposed elements can work together. Depending on the project, check:
+\begin{itemize}
+\item Physical dimensions, mounting arrangements, and connection types;
+\item Electrical, mechanical, and environmental compatibility;
+\item Supported interfaces, protocols, formats, and versions;
+\item Software and hardware dependencies;
+\item Capacity, performance, and resource limits;
+\item Availability, delivery times, and lifecycle status;
+\item Compliance with applicable standards and regulations.
+\end{itemize}
+
+\textbf{Phase deliverable: Resource Plan / Bill of Materials (where applicable)}
+
+A structured list of selected components, technologies, tools, and resources. Include exact models or versions where relevant, quantities, estimated costs, dimensions or capacity, documentation references, dependencies, and reasons for selection.
+
+\subsection*{Phase 4 -- Detailed Design and Modelling}
+\addcontentsline{toc}{subsection}{Phase 4 -- Detailed Design and Modelling}
+
+Once the requirements and architectural choices are sufficiently clear, develop the detailed design. This transforms the high-level architecture into specifications and models that can be implemented, manufactured, or configured.
+
+\subsubsection*{4.1. Select the design tools and methods}
+
+Choose appropriate tools for the type of project and use them consistently. Examples include:
+\begin{itemize}
+\item CAD software for mechanical or product design;
+\item Electronic design automation (EDA) tools for circuit design;
+\item Modelling and simulation environments for system behaviour;
+\item Development environments and design tools for software;
+\item Diagramming and documentation tools for architectures and workflows.
+\end{itemize}
+
+\subsubsection*{4.2. Develop detailed component and module designs}
+
+Translate the architecture into detailed designs for each component, module, or process. For each element:
+\begin{itemize}
+\item Define its internal structure and behaviour;
+\item Specify its interfaces and dependencies;
+\item Identify required information, resources, or signals;
+\item Define expected outputs and error conditions;
+\item Establish relevant dimensions, tolerances, or performance limits;
+\item Consider how it will be assembled, integrated, tested, and maintained.
+\end{itemize}
+
+Use separate models or specifications for individual elements before combining them into the complete design, where appropriate.
+
+\subsubsection*{4.3. Create and review the complete design}
+
+Combine the individual designs into an overall model of the proposed solution. Check:
+\begin{itemize}
+\item That components fit together and interfaces are compatible;
+\item That requirements are addressed by one or more design elements;
+\item That there are no missing, duplicated, or conflicting responsibilities;
+\item That installation, operation, and maintenance are practical;
+\item That resource constraints and performance targets remain achievable;
+\item That the design can be tested and verified.
+\end{itemize}
+
+Use drawings, mock-ups, simulations, interface definitions, or prototypes to identify problems before implementation.
+
+\subsubsection*{4.4. Perform analysis and risk assessment}
+
+Analyse design aspects that are most likely to fail or limit the final result. Depending on the project, this may involve:
+\begin{itemize}
+\item Structural, thermal, electrical, or fluid-dynamic analysis;
+\item Performance and capacity analysis;
+\item Software complexity and resource analysis;
+\item Reliability, maintainability, and safety analysis;
+\item Security and privacy assessment;
+\item Failure Mode and Effects Analysis (FMEA) or another structured risk assessment.
+\end{itemize}
+
+Record assumptions, methods, results, limitations, and corrective actions. The level of analysis should be proportionate to the project's risks.
+
+\subsubsection*{4.5. Select materials, technologies, and implementation details}
+
+Where the design requires physical materials or specific technologies, select them according to their intended use and operating conditions. Consider:
+\begin{itemize}
+\item Relevant mechanical, electrical, thermal, or chemical properties;
+\item Manufacturing or implementation constraints;
+\item Cost and availability;
+\item Durability and expected lifetime;
+\item Repairability, recyclability, and environmental impact;
+\item Compatibility with adjacent components and processes.
+\end{itemize}
+
+Document the reasons for important choices and keep the design flexible enough to accommodate justified changes.
+
+\textbf{Phase deliverables:}
+\begin{itemize}
+\item Detailed design and component/module specifications;
+\item Complete system model or assembly, where applicable;
+\item Technical drawings, interface definitions, and diagrams;
+\item Design verification and feasibility results;
+\item Initial risk assessment;
+\item Files and instructions required for implementation or manufacturing.
+\end{itemize}
+
+\subsection*{Phase 5 -- Procurement and Resource Verification}
+\addcontentsline{toc}{subsection}{Phase 5 -- Procurement and Resource Verification}
+
+Once resource choices and specifications have been checked, acquire the required materials, components, software, services, and tools.
+
+\subsubsection*{5.1. Plan and organise procurement}
+
+Group purchases and resource acquisition by category. For each item:
+\begin{itemize}
+\item Confirm the exact model, version, specification, or service level.
+\item Identify suitable suppliers or sources.
+\item Compare price, delivery time, warranty, and support.
+\item Check availability and possible alternatives.
+\item Record order status and expected delivery date.
+\item Ensure that the purchase remains within the approved budget.
+\end{itemize}
+
+Prioritise resources with long delivery times or those needed before other activities can begin.
+
+\subsubsection*{5.2. Inspect and verify acquired resources}
+
+When resources become available, check that they match the specifications and are suitable for their intended purpose. Depending on the resource:
+\begin{itemize}
+\item Verify models, versions, quantities, and technical specifications.
+\item Check for damage, defects, or missing parts.
+\item Measure actual dimensions, weight, or capacity.
+\item Check connectors, interfaces, and supplied accessories.
+\item Review manuals, datasheets, licences, and certificates.
+\item Perform basic acceptance tests.
+\item Update the resource list with verified information.
+\end{itemize}
+
+Do not assume that a delivered item is correct merely because its name matches the order.
+
+\subsubsection*{5.3. Prepare the required tools and facilities}
+
+Identify the tools and facilities needed for implementation, assembly, configuration, and testing. These may include:
+\begin{itemize}
+\item Measurement and inspection instruments.
+\item Development and debugging equipment.
+\item Assembly, manufacturing, or repair tools.
+\item Test computers, servers, or laboratory facilities.
+\item Safety equipment and protective devices.
+\item Required software licences and development environments.
+\end{itemize}
+
+Check that the team can use the tools safely and that required calibration, configuration, or access permissions are available.
+
+\textbf{Phase deliverable:} Verified resources and equipment, ready for implementation.
+
+\subsection*{Phase 6 -- Prototyping and Initial Implementation}
+\addcontentsline{toc}{subsection}{Phase 6 -- Prototyping and Initial Implementation}
+
+This phase transforms the design into an initial tangible or executable result. A prototype is used to test assumptions, discover problems, and reduce uncertainty before investing in the complete implementation.
+
+\subsubsection*{6.1. Build an initial prototype}
+
+Do not commit immediately to a complete final version. Start with a prototype that addresses the most important uncertainties.
+
+\paragraph{Proof-of-concept prototype}
+
+Build the smallest implementation needed to verify that a key idea, technology, interface, or process is feasible.
+\begin{itemize}
+\item Focus on the most uncertain or technically challenging aspects.
+\item Use simplified components or temporary solutions where appropriate.
+\item Verify the essential operating principles.
+\item Record limitations and problems discovered.
+\end{itemize}
+
+A proof of concept does not need to be complete, polished, or suitable for final use.
+
+\paragraph{Functional or engineering prototype}
+
+After validating the main assumptions, create a more representative prototype.
+\begin{itemize}
+\item Include the main components and interfaces.
+\item Implement the most important functions.
+\item Use materials and technologies closer to those intended for the final version.
+\item Evaluate usability, performance, integration, and maintainability.
+\item Identify changes required before final implementation.
+\end{itemize}
+
+\subsubsection*{6.2. Assemble or integrate the prototype}
+
+Bring together components, modules, or processes developed separately. Follow the design documentation and assembly instructions. Record deviations, temporary solutions, and configuration changes.
+
+Check that:
+\begin{itemize}
+\item Components are installed or configured correctly.
+\item Connections and interfaces are properly implemented.
+\item Required resources are available.
+\item Components can be accessed for inspection and replacement.
+\item The prototype can be operated under controlled conditions.
+\end{itemize}
+
+\subsubsection*{6.3. Perform preliminary checks}
+
+Before full integration or advanced testing:
+\begin{itemize}
+\item Inspect the prototype for visible defects and assembly errors.
+\item Check that interfaces and connections are correct.
+\item Verify basic operation of individual elements.
+\item Measure relevant dimensions and performance indicators.
+\item Check for unexpected behaviour, excessive loads, or unsafe conditions.
+\item Record defects and decide whether they must be fixed immediately.
+\end{itemize}
+
+A prototype is not validated merely because it can be switched on or complete one successful demonstration. It must be evaluated against relevant requirements and operating conditions.
+
+\textbf{Phase deliverable:} An initial prototype, inspection results, and a documented list of issues and required improvements.
+
+\subsection*{Phase 7 -- Development Environment Setup and Component Implementation}
+\addcontentsline{toc}{subsection}{Phase 7 -- Development Environment Setup and Component Implementation}
+
+This phase establishes the tools, repository, workflows, and implementation practices needed to develop the project in a controlled and reproducible way. It is particularly relevant to software and embedded projects, but the same principles apply to other forms of development.
+
+\subsubsection*{7.1. Set up the development environment}
+
+Install and configure the tools required by the project. Depending on the project, these may include:
+\begin{itemize}
+\item An integrated development environment or code editor.
+\item Compilers, interpreters, build systems, and SDKs.
+\item Frameworks, libraries, platforms, and dependency managers.
+\item Version-control tools such as Git.
+\item Debuggers, simulators, and testing frameworks.
+\item Documentation and issue-tracking tools.
+\end{itemize}
+
+Create a minimal test project or environment and verify the basic workflow. For a software project, this normally means confirming that it is possible to create or open the project, build and run a minimal program, inspect logs, and debug the application if tools are available.
+
+Document installation steps and tool versions so that team members can reproduce the environment.
+
+\subsubsection*{7.2. Establish the project structure}
+
+Organise files and resources so that the project remains understandable as it grows. For a software project, a possible structure is:
+
+\begin{lstlisting}[style=CStyle,caption={Example of a general software project structure}]
+Project/
+|
++-- src/
+|   +-- main.cpp
+|   +-- modules/
+|
++-- include/
+|
++-- test/
+|
++-- docs/
+|
++-- assets/
+|
++-- config/
+|
++-- scripts/
+|
++-- README.md
+|
++-- CMakeLists.txt
+\end{lstlisting}
+
+The exact structure depends on the language, framework, and project size. For non-software projects, establish an equivalent organisation for design files, technical documents, data, test results, and implementation resources.
+
+Use version control and agree on conventions for file naming, branches, commits, reviews, and backups.
+
+\subsubsection*{7.3. Implement and verify individual components}
+
+Implement the system incrementally, starting with components that have clear interfaces and manageable dependencies. For each component:
+\begin{itemize}
+\item Implement the responsibilities defined during the design phase.
+\item Follow agreed interfaces and coding or construction standards.
+\item Handle invalid inputs and expected failure conditions.
+\item Add appropriate diagnostic information.
+\item Write tests that verify the component independently.
+\item Document relevant configuration and usage details.
+\end{itemize}
+
+Whenever possible, create a small independent test for each component before integrating it into the complete system.
+
+\textbf{Phase deliverable:} A reproducible development environment, an organised project repository, and individually implemented and verified components.
+
+\subsection*{Phase 8 -- Core Logic, Algorithms, and Behaviour Development}
+\addcontentsline{toc}{subsection}{Phase 8 -- Core Logic, Algorithms, and Behaviour Development}
+
+This phase focuses on implementing the central behaviour of the project: the logic, algorithms, rules, or processes that transform inputs into expected results. Depending on the project, this may involve mathematical algorithms, business logic, data processing, control systems, workflow implementation, or other domain-specific operations.
+
+Develop and test these elements independently before relying on them as part of the complete system.
+
+\subsubsection*{8.1. Implement input acquisition and validation}
+
+Identify how the system receives the information or resources required for its main operations. Implement mechanisms to:
+\begin{itemize}
+\item Acquire inputs from users, sensors, files, databases, or external systems.
+\item Convert inputs into internal formats.
+\item Check that inputs are complete, valid, and within permitted limits.
+\item Handle missing, corrupted, delayed, or unexpected data.
+\item Record timestamps or metadata when required.
+\end{itemize}
+
+Keep input acquisition separate from core processing when this improves modularity and testability.
+
+\subsubsection*{8.2. Implement data processing and internal representation}
+
+Define how information is represented, stored, transformed, and made available to other parts of the system. Depending on the project, this may involve:
+\begin{itemize}
+\item Data structures and internal models.
+\item Filtering, conversion, or normalisation.
+\item State estimation or data fusion.
+\item Database or file operations.
+\item Intermediate calculations and transformations.
+\item Consistency and integrity checks.
+\end{itemize}
+
+Choose representations appropriate to the required accuracy, performance, memory usage, and maintainability.
+
+\subsubsection*{8.3. Implement the main algorithms or processing logic}
+
+Develop the algorithms and rules that provide the project's central functionality. For each algorithm or processing stage:
+\begin{itemize}
+\item Define inputs, outputs, and assumptions.
+\item Specify expected behaviour for normal and boundary cases.
+\item Select an appropriate method or algorithm.
+\item Consider accuracy, execution time, resource usage, and numerical stability.
+\item Handle exceptional conditions and invalid states.
+\item Create tests using representative and edge-case inputs.
+\end{itemize}
+
+If the solution involves complex calculations or uncertain behaviour, validate the approach using mathematical analysis, simulations, recorded data, or a simplified independent implementation.
+
+\subsubsection*{8.4. Coordinate the main system behaviour}
+
+Integrate the central processing elements so that they work together to satisfy system-level requirements. Define:
+\begin{itemize}
+\item The order in which operations are performed.
+\item How information is passed between modules.
+\item How the system responds to user actions or external events.
+\item How internal state is updated and maintained.
+\item How timing, concurrency, and resource access are managed, where relevant.
+\end{itemize}
+
+Pay attention to dependencies and ensure that one module cannot silently invalidate another module's assumptions.
+
+\subsubsection*{8.5. Implement output generation and result handling}
+
+Define how the system produces and delivers results. Outputs may include information displayed to a user, commands sent to another system, generated files, physical actions, stored records, or status notifications.
+
+Verify that:
+\begin{itemize}
+\item Outputs follow the required format and interface.
+\item Results are consistent with inputs and expected behaviour.
+\item Invalid or unavailable results are handled explicitly.
+\item Output limits and resource constraints are respected.
+\item The system provides enough information to diagnose failures.
+\end{itemize}
+
+\subsubsection*{8.6. Test the core logic}
+
+Before integrating the entire project, test the central logic in a controlled environment. Use:
+\begin{itemize}
+\item Unit tests for individual functions and algorithms.
+\item Test datasets covering normal, boundary, and invalid cases.
+\item Simulations or test harnesses for repeatable experiments.
+\item Performance measurements where timing or resource use matters.
+\item Regression tests to ensure that changes do not break previous behaviour.
+\end{itemize}
+
+\textbf{Phase deliverable:} Core functionality implemented and validated in a controlled test environment, with documented test cases and results.
+
+\subsection*{Phase 9 -- Communication, State Management, and Safety}
+\addcontentsline{toc}{subsection}{Phase 9 -- Communication, State Management, and Safety}
+
+This phase addresses how the system interacts with users and external elements, manages operating states, and responds to errors or abnormal conditions. It can often be developed partly in parallel with the core functionality.
+
+\subsubsection*{9.1. Implement communication and external interfaces}
+
+Identify all the ways in which the system exchanges information with users, devices, services, or other systems. Implement:
+\begin{itemize}
+\item Reception of external inputs or commands.
+\item Decoding and interpretation of formats or protocols.
+\item Validation of received information.
+\item Management of connection establishment and termination.
+\item Detection and handling of communication failures.
+\item Transmission or presentation of outputs and status information.
+\end{itemize}
+
+Separate communication handling from time-critical or safety-critical operations when appropriate. A delay or failure in a non-critical interface should not unnecessarily prevent essential functions from operating.
+
+\subsubsection*{9.2. Define monitoring and status information}
+
+Determine which information is needed to understand the system's current condition and performance. Depending on the project, useful information may include:
+
+\begin{table}[H]
+\centering
+\caption{Examples of system monitoring information}
+\begin{tabular}{@{}p{0.36\textwidth}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Information} & \textbf{Purpose}\\
+\midrule
+Operating state & Shows the current mode or condition of the system\\
+Input information & Helps verify what data or commands were received\\
+Processing results & Allows the main operations to be inspected\\
+Resource usage & Monitors memory, storage, energy, or processing capacity\\
+Performance metrics & Measures execution time, throughput, latency, or accuracy\\
+Connection status & Indicates whether external interfaces are available\\
+Warnings and errors & Supports fault detection and diagnosis\\
+Event logs & Records relevant system activity\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Collect enough information to diagnose problems without creating unnecessary overhead or exposing sensitive data.
+
+\subsubsection*{9.3. Implement state management and error handling}
+
+Define the possible operating states of the system and the conditions under which it can move from one state to another. A generic example is:
+
+\begin{lstlisting}[style=CStyle,caption={Illustrative system-state sequence}]
+INITIALIZING
+    |
+    v
+READY
+    |
+    v
+ACTIVE
+    |
+    v
+STOPPING
+    |
+    v
+READY
+\end{lstlisting}
+
+The actual states and transitions must be derived from project requirements. Additional states may be needed for maintenance, degraded operation, recovery, or failure.
+
+For each transition, define:
+\begin{itemize}
+\item The event or condition that triggers it.
+\item The checks required before the transition.
+\item The actions performed during the transition.
+\item The state of resources and outputs afterwards.
+\item The conditions required to return to normal operation.
+\end{itemize}
+
+Define the response to relevant abnormal conditions, such as:
+\begin{itemize}
+\item Loss of communication with an external component.
+\item Invalid, missing, or outdated input data.
+\item Hardware or software component failure.
+\item Resource exhaustion or unexpected load.
+\item Operation outside permitted limits.
+\item Unexpected interruption or restart.
+\item Excessive delay in a time-critical operation.
+\end{itemize}
+
+For each failure, decide whether the system should stop, retry, enter a degraded mode, alert the user, preserve data, or perform another safe recovery action. The response must be appropriate to the potential consequences.
+
+\textbf{Phase deliverable:} Working external interfaces, monitoring facilities, and verified state and error management.
+
+\subsection*{Phase 10 -- Complete System Integration}
+\addcontentsline{toc}{subsection}{Phase 10 -- Complete System Integration}
+
+\textbf{First complete integration}
+
+At this point, the main components, core functionality, interfaces, and error-handling mechanisms should be implemented or available as verified prototypes. The purpose of this phase is to combine them into a complete system and verify that they work correctly together.
+
+\subsubsection*{10.1. Assemble or configure the complete system}
+
+Bring together the physical, software, and operational elements required for the solution. This may involve:
+\begin{itemize}
+\item Installing or connecting physical components.
+\item Deploying software modules and configuring dependencies.
+\item Connecting external services and interfaces.
+\item Applying required settings and configuration files.
+\item Organising wiring, network connections, or other infrastructure.
+\item Recording the final configuration and deviations from the design.
+\end{itemize}
+
+Follow documented procedures and ensure that the system can be inspected and maintained after assembly.
+
+\subsubsection*{10.2. Verify basic safety and operational conditions}
+
+Before enabling the complete system, perform checks appropriate to its nature:
+\begin{itemize}
+\item Check power, connections, and physical integrity.
+\item Verify configuration and access permissions.
+\item Check that dependencies and required services are available.
+\item Confirm that protective mechanisms are active.
+\item Check that no known critical defect remains unresolved.
+\item Ensure that initial tests can be performed under controlled conditions.
+\end{itemize}
+
+\subsubsection*{10.3. Configure runtime tasks and system resources}
+
+Define how system activities are scheduled and how shared resources are managed. For software and embedded systems, this may involve configuring threads, processes, tasks, event loops, priorities, and communication mechanisms. For other projects, it may involve defining operational sequences, staff responsibilities, or resource allocation.
+
+For each recurring or time-sensitive activity, specify:
+\begin{itemize}
+\item Its purpose and execution conditions.
+\item Its required frequency or deadline, where relevant.
+\item Its priority relative to other activities.
+\item Its expected execution time or resource consumption.
+\item Its behaviour when delayed or unable to complete.
+\end{itemize}
+
+Treat initial values as design assumptions until verified through measurement and testing.
+
+\subsubsection*{10.4. Verify the integrated system}
+
+Check that all components work together and that information and control flow correctly across their interfaces. Verify that:
+\begin{itemize}
+\item Inputs reach the correct components.
+\item Data is interpreted and processed consistently.
+\item Outputs match expected results.
+\item Interfaces and dependencies behave as specified.
+\item Communication failures are handled correctly.
+\item Monitoring and diagnostics provide useful information.
+\item Error-handling mechanisms bring the system to an appropriate state.
+\item The system does not exceed resource or performance limits.
+\end{itemize}
+
+\textbf{Phase deliverable:} A fully integrated system ready for formal verification and validation, but not yet approved for unrestricted use.
+
+\subsection*{Phase 11 -- Testing, Verification, Validation, and Acceptance}
+\addcontentsline{toc}{subsection}{Phase 11 -- Testing, Verification, Validation, and Acceptance}
+
+Testing must not be treated as a single final activity. It should be planned and performed throughout development, with progressively broader tests as components become available.
+
+\textbf{Verification} checks whether the system has been built according to its specifications: ``Are we building the product right?''
+
+\textbf{Validation} checks whether the resulting system meets the intended need and is suitable for its intended use: ``Are we building the right product?''
+
+\subsubsection*{Testing plan}
+
+A general testing sequence may include the following levels.
+
+\begin{enumerate}
+\item \textbf{Unit Testing}
+
+Test individual functions, modules, or components independently:
+\begin{itemize}
+\item Check expected behaviour for normal inputs.
+\item Test boundary and invalid cases.
+\item Verify error handling.
+\item Check that each unit satisfies its specification.
+\end{itemize}
+The complete system is not required.
+
+\item \textbf{Component and Resource Testing}
+
+Verify that individual hardware, software, services, or other resources operate correctly:
+\begin{itemize}
+\item Check basic functionality.
+\item Verify interfaces and configuration.
+\item Measure relevant performance characteristics.
+\item Inspect reliability and operating limits.
+\end{itemize}
+Isolate components where practical to simplify diagnosis.
+
+\item \textbf{Integration Testing}
+
+Verify that connected modules and subsystems work correctly together:
+\begin{itemize}
+\item Check data exchange and interface compatibility.
+\item Verify the order and coordination of operations.
+\item Test interactions between dependent components.
+\item Check how failures propagate across interfaces.
+\end{itemize}
+
+\item \textbf{System Testing}
+
+Test the complete integrated system against system-level requirements:
+\begin{itemize}
+\item Verify the main use cases.
+\item Check functional and non-functional requirements.
+\item Measure performance under representative conditions.
+\item Test behaviour under expected operating conditions.
+\end{itemize}
+
+\item \textbf{Safety, Security, and Failure Testing}
+
+Test the system's response to abnormal conditions and potential threats:
+\begin{itemize}
+\item Simulate component and communication failures.
+\item Provide invalid, incomplete, or unexpected inputs.
+\item Test recovery and restart procedures.
+\item Verify protective mechanisms and access controls.
+\item Confirm that failures do not lead to unacceptable consequences.
+\end{itemize}
+
+\item \textbf{Acceptance Readiness}
+
+Confirm that the system is ready to be evaluated against the agreed acceptance criteria:
+\begin{itemize}
+\item Review unresolved defects and their severity.
+\item Verify that required documentation is available.
+\item Check that the test environment is suitable.
+\item Confirm that safety and operational procedures are defined.
+\item Ensure that mandatory requirements have supporting evidence.
+\end{itemize}
+
+\item \textbf{Acceptance and Operational Testing}
+
+Evaluate the system in its intended or a representative environment:
+\begin{itemize}
+\item Execute realistic user scenarios.
+\item Confirm that user and stakeholder needs are met.
+\item Evaluate usability and operational suitability.
+\item Record deviations, feedback, and final acceptance decisions.
+\end{itemize}
+\end{enumerate}
+
+The exact test levels and their order may vary. Some projects also require specialised environmental, usability, regulatory, performance, or field testing.
+
+\subsubsection*{Test planning and documentation}
+
+For each test, define:
+\begin{itemize}
+\item A unique test identifier and the requirement it verifies.
+\item The objective and scope of the test.
+\item Required equipment, software, data, and environment.
+\item Initial conditions and test procedure.
+\item Expected result and acceptance threshold.
+\item Actual result and supporting evidence.
+\item Defects found and their severity.
+\end{itemize}
+
+Use repeatable procedures wherever possible. When a test fails, record the conditions, investigate the cause, implement a correction, and repeat the relevant tests.
+
+Do not declare a project ready for use solely because a demonstration appears successful. Acceptance must be based on documented evidence against agreed requirements and criteria.
+
+\textbf{Phase deliverable:} A tested and validated system, a complete test report, a record of known limitations, and a documented acceptance decision.
+
+\subsection*{Phase 12 -- Optimisation, Delivery, and Final Documentation}
+\addcontentsline{toc}{subsection}{Phase 12 -- Optimisation, Delivery, and Final Documentation}
+
+Once the system has passed the required tests, the project can move towards final delivery. This does not mean that every aspect is perfect. Use test results and feedback to decide which improvements are necessary before release and which can be postponed.
+
+\subsubsection*{12.1. Optimise the design and implementation}
+
+Review the complete system and identify opportunities for improvement. Depending on the project, analyse:
+\begin{itemize}
+\item Overall size, weight, cost, and resource consumption.
+\item Performance, throughput, latency, and response time.
+\item Reliability, durability, and operating stability.
+\item Usability, accessibility, and user experience.
+\item Maintainability, modularity, and ease of repair.
+\item Security, safety, and resilience to failures.
+\item Manufacturing, deployment, and operational complexity.
+\end{itemize}
+
+Prioritise improvements according to impact, cost, risk, and relevance to the requirements. Avoid improving one metric at the expense of essential requirements elsewhere.
+
+After each significant change, repeat the affected tests and perform regression testing where necessary.
+
+\subsubsection*{12.2. Optimise software, processes, and system operation}
+
+For software-based or operational projects, analyse:
+\begin{itemize}
+\item Execution time and resource usage.
+\item Efficiency of algorithms and data structures.
+\item Communication and processing delays.
+\item Error rates and recovery behaviour.
+\item Scalability and behaviour under increased load.
+\item Quality of monitoring and diagnostic information.
+\item Robustness of safety, security, and backup mechanisms.
+\end{itemize}
+
+Base optimisation decisions on measurements and test results rather than assumptions.
+
+\subsubsection*{12.3. Prepare the final project documentation}
+
+Produce documentation that allows another person to understand, reproduce, operate, maintain, and further develop the project. Depending on its nature, the documentation may include:
+\begin{enumerate}
+\item Project overview and problem statement.
+\item Requirements Specification.
+\item System architecture.
+\item Detailed component and interface specifications.
+\item Technical drawings, diagrams, or models.
+\item Bill of Materials or resource list.
+\item Source code and build or deployment instructions.
+\item Configuration and installation instructions.
+\item Test plan and test procedures.
+\item Test results and acceptance evidence.
+\item Risk assessment and known limitations.
+\item Analysis of problems encountered and adopted solutions.
+\item User, assembly, maintenance, or operating manual, as applicable.
+\end{enumerate}
+
+Keep documentation consistent with the final delivered version. Clearly identify versions, dependencies, configuration requirements, and known limitations.
+
+\subsubsection*{12.4. Final delivery and handover}
+
+Before closing the project:
+\begin{itemize}
+\item Confirm that all agreed deliverables are complete.
+\item Check that mandatory acceptance criteria have been met.
+\item Package the final product, source files, documentation, and required resources.
+\item Provide installation, operation, and maintenance instructions.
+\item Transfer relevant knowledge to those responsible for using or maintaining the result.
+\item Record remaining issues, future improvements, and maintenance responsibilities.
+\end{itemize}
+
+If the project will continue to evolve, define how future changes, updates, support, and version control will be managed.
+
+\textbf{Final deliverable:} A completed and accepted project, accompanied by the documentation, resources, and instructions required for its use, maintenance, and future development.
+
+
+
+
+
+
+
+
+
+
+\section{Requirements Analysis and Definition of Project Goals}
+
+\subsubsection*{1.1 Define the project's functionality}
+
+\subsubsection*{1.2. Define functional and non-functional requirements}
+
+\subsubsection*{1.3. Define project constraints and success criteria}
+
+\subsection{General Purpose}
+
+The aim is to develop an FPV (First Person View) drone equipped with an embedded system capable of:
+\begin{itemize}
+    \item Flying under remote control.
+    \item Maintaining a stable position and attitude during flight.
+    \item Acquiring information about the surrounding environment through sensors.
+    \item Transmitting information and telemetry data to a control station.
+    \item Optionally acquiring and transmitting images and video in real time.
+\end{itemize}
+
+\subsection{Minimum Viable Product (MVP)}
+
+The minimum objective is to develop a functional drone capable of:
+\begin{enumerate}
+    \item Taking off and landing.
+    \item Maintaining stable flight.
+    \item Executing movement sequences statically defined in the firmware code, without requiring an external controller.
+    \item Acquiring data from its onboard sensors.
+\end{enumerate}
+
+\textbf{Note:} The minimum version of the project does not include a camera or a complete FPV system.
+
+\subsection{Possible Extensions}
+
+Additional features can be divided into several categories:
+\begin{longtable}{|p{0.25\linewidth}|p{0.69\linewidth}|}
+    \hline
+    \textbf{Category} & \textbf{Possible Features} \\ \hline
+    \endfirsthead
+    \hline
+    \textbf{Category} & \textbf{Possible Features} \\ \hline
+    \endhead
+    Control & Control through a physical controller; control through a smartphone over a Wi-Fi connection; transmission of movement commands to the drone. \\ \hline
+    FPV & Integrated camera; real-time video transmission; optional video recording. \\ \hline
+    Telemetry & Battery monitoring; display of altitude, speed, orientation, and motor status; transmission of data to the control station. \\ \hline
+    Software & Graphical interface for drone control and monitoring; data logging; configuration of flight parameters. \\ \hline
+    Flight time & Flight endurance of approximately 30 minutes or more, under operating conditions yet to be defined. \\ \hline
+    Safety & Emergency landing; detection of connection loss; protection against excessive battery discharge; failsafe procedure in the event of anomalies. \\ \hline
+    Battery management & Real-time monitoring of voltage and current; estimation of the remaining charge; estimation of the remaining flight time. \\ \hline
+    Recording & Storage of flight data; recording of received commands; storage of telemetry data for subsequent analysis. \\ \hline
+    Diagnostics & Preliminary component checks before take-off; detection of sensor and motor anomalies; error reporting. \\ \hline
+    User interface & Display of the drone's status, telemetry data, battery level, and any warnings on a smartphone or PC. \\ \hline
+\end{longtable}
+
+\subsection{Overall System Architecture}
+
+All images are provided for illustrative purposes only and represent indicative references for the design process.
+
+The main components of the drone are:
+\begin{itemize}
+    \item \textbf{Frame:} The drone's supporting structure, which determines the arrangement of the motors. It can be made of carbon fibre, plastic, or 3D-printed materials.
+    \item \textbf{Motors and propellers:} The motors, generally brushless, rotate the propellers and generate the thrust required for flight. A quadcopter has four motors, which operate at different speeds to control movement and maintain stability.
+    \item \textbf{ESC (Electronic Speed Controller):} Electronic devices that regulate the rotational speed of the motors by controlling the electrical power supplied to each one.
+    \item \textbf{Flight Controller:} The central component of the system. It runs the firmware, processes data from the sensors, interprets received commands, and controls the motors through the ESCs (Electronic Speed Controllers).
+\end{itemize}
+
+The project is expected to use an ESP32-WROOM-32-based development board.
+
+\begin{itemize}
+    \item \textbf{Sensors (IMU):} These mainly include an accelerometer and a gyroscope, which are used to detect the drone's accelerations and rotations. The collected data allows the firmware to estimate its orientation and maintain stability.
+    \item \textbf{Battery:} Supplies the energy required to power the motors, control board, and electronic components. LiPo (Lithium Polymer) batteries are generally used.
+    \item \textbf{Communication system:} Enables the exchange of information between the drone and external devices. It may use a radio link for the physical controller and Wi-Fi for communication with a smartphone.
+    \item \textbf{Camera:} Allows images and video to be captured during flight. If a real-time video feed is required, a video transmission system must also be included.
+\end{itemize}
+
+Conceptual diagram:
+
+\subsection{Functional Requirements}
+
+Functional requirements describe what the drone must be able to do. They are essential for defining the features that will need to be implemented.
+
+\subsection{Propulsion and Movement System}
+
+The propulsion system enables the drone to generate the thrust required to fly and move through space.
+\begin{longtable}{|p{0.16\linewidth}|p{0.61\linewidth}|p{0.15\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\ \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\ \hline
+    \endhead
+    PROP-01 & The drone must be equipped with four independent motors. & Must \\ \hline
+    PROP-02 & The system must be able to control the speed of each motor individually. & Must \\ \hline
+    PROP-03 & The drone must be able to take off vertically. & Must \\ \hline
+    PROP-04 & The drone must be able to land vertically. & Must \\ \hline
+    PROP-05 & The drone must be able to move forwards and backwards. & Must \\ \hline
+    PROP-06 & The drone must be able to move laterally. & Must \\ \hline
+    PROP-07 & The drone must be able to rotate around its vertical axis (yaw). & Must \\ \hline
+    PROP-08 & The drone must be able to maintain an approximately constant altitude. & Should \\ \hline
+    PROP-09 & The drone must be able to maintain a position in space. & Should \\ \hline
+    PROP-10 & The drone must be able to reach configurable speeds and altitudes. & Could \\ \hline
+\end{longtable}
+
+It is important to distinguish between three concepts:
+\begin{itemize}
+    \item \textbf{Roll:} The drone's lateral tilt.
+    \item \textbf{Pitch:} The drone's forward or backward tilt.
+    \item \textbf{Yaw:} Rotation around the vertical axis.
+\end{itemize}
+
+These three movements constitute the drone's three rotational degrees of freedom. They are complemented by the three translational degrees of freedom, corresponding to movement along the three spatial axes.
+
+As can be seen, in order to perform these manoeuvres, a drone must vary the rotational speed (RPM) of its motors. During all these manoeuvres, the Flight Controller balances these variations so that the total vertical thrust remains sufficient to support the drone's weight.
+
+This behaviour requires an automatic control system, typically based on a PID (Proportional--Integral--Derivative) controller. This is an algorithm executed by the Flight Controller to keep the vehicle stable and ensure that it responds accurately to the pilot's commands.
+
+\subsection{Stabilisation and Navigation System}
+
+The stabilisation system is probably the most important software component of the entire project.
+
+The drone must be able to determine its own orientation and correct any unwanted changes.
+\begin{longtable}{|p{0.16\linewidth}|p{0.61\linewidth}|p{0.15\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\ \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\ \hline
+    \endhead
+    NAV-01 & The drone must continuously detect its own accelerations. & Must \\ \hline
+    NAV-02 & The drone must detect angular velocities along the three axes. & Must \\ \hline
+    NAV-03 & The drone must estimate its own orientation. & Must \\ \hline
+    NAV-04 & The drone must automatically correct changes in its attitude. & Must \\ \hline
+    NAV-05 & The drone must maintain a stable attitude during flight. & Must \\ \hline
+    NAV-06 & The drone should be able to estimate its altitude. & Should \\ \hline
+    NAV-07 & The drone could be able to determine its geographical position. & Could \\ \hline
+    NAV-08 & The drone could be able to maintain a position automatically. & Could \\ \hline
+    NAV-09 & The drone could be able to follow predefined routes. & Could \\ \hline
+\end{longtable}
+
+Several sensors are required to implement these features.
+\begin{longtable}{|p{0.27\linewidth}|p{0.48\linewidth}|p{0.17\linewidth}|}
+    \hline
+    \textbf{Sensor} & \textbf{Function} & \textbf{Necessity} \\ \hline
+    \endfirsthead
+    \hline
+    \textbf{Sensor} & \textbf{Function} & \textbf{Necessity} \\ \hline
+    \endhead
+    Accelerometer & Measures acceleration along the three axes. & Essential \\ \hline
+    Gyroscope & Measures angular velocity along the three axes. & Essential \\ \hline
+    Magnetometer & Measures the Earth's magnetic field and helps estimate heading. & Optional \\ \hline
+    Barometer & Estimates altitude using atmospheric pressure. & Recommended \\ \hline
+    GPS/GNSS & Provides geographical position and velocity. & Extension \\ \hline
+    Distance sensor & Measures the distance from obstacles or the ground. & Extension \\ \hline
+\end{longtable}
+
+The accelerometer and gyroscope normally make up the IMU (Inertial Measurement Unit).
+
+One aspect to consider is that sensor data is noisy and can be affected by motor vibrations. It will therefore be necessary to implement a data filtering and sensor-fusion system, such as a complementary filter or a Kalman filter.
+
+\subsection{Environmental Data Acquisition System}
+
+This part is particularly interesting because it represents one of the distinctive features of the project.
+
+The aim is not merely to make the drone fly, but also to enable it to acquire information from the surrounding environment.
+
+Requirements:
+\begin{longtable}{|p{0.16\linewidth}|p{0.61\linewidth}|p{0.15\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\ \hline
+    \endfirsthead
+    \hline
+    \textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\ \hline
+    \endhead
+    ENV-01 & The drone must be able to acquire data through external sensors. & Must \\ \hline
+    ENV-02 & The drone must be able to acquire measurements periodically. & Must \\ \hline
+    ENV-03 & The drone should be able to associate a timestamp with each measurement. & Should \\ \hline
+    ENV-04 & The drone should be able to transmit measurements to the control station. & Should \\ \hline
+    ENV-05 & The drone could be able to store the acquired data locally. & Could \\ \hline
+    ENV-06 & The system should be able to integrate different types of sensors. & Should \\ \hline
+    ENV-07 & The system could be able to report abnormal values or values exceeding configured thresholds. & Could \\ \hline
+\end{longtable}
+
+The possible sensors depend on what is meant by environmental signals.
+
+\end{document}
